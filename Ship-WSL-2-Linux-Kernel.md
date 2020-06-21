@@ -21,7 +21,9 @@ To install MSI kernel, WSL is required and should be enabled first. How do the i
 
 There are three possible reason you see this message:
 1. You are still in old version of Windows which doesn't support WSL 2. Please check the [WSL 2 requirement](https://docs.microsoft.com/en-us/windows/wsl/install-win10#update-to-wsl-2) 
+
 2 `Windows Subsystem for Linux` is not enabled. Please follow [Windows Subsystem for Linux Installation Guide](https://docs.microsoft.com/en-us/windows/wsl/install-win10)
+
 3. After Enable `Windows Subsystem for Linux`, reboot is required to take into effect.
 
 ### Install Step
