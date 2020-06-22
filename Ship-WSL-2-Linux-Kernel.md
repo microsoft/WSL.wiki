@@ -16,7 +16,7 @@ The whole serving story is divided into three steps:
 To use WSL 2, `kernel` is expected in `%SystemRoot%\system32\lxss\tools\`. In the earlier version of OS, kernel is shipped with OS. Then kernel is lifted and removed from OS image and is packaged into a MSI installer which named `Windows Subsystem for Linux Update`.
 
 ### Pre-Check Step
-To install MSI kernel, WSL is required and should be enabled first. How do the installer knows it? It checks `HKEY_LOCAL_MACHINE\System\CurrentControlSet\services\LxssManager\parameters` regkey. If it fails, it pops up the message:
+To install MSI kernel, WSL is required and should be enabled first. If it fails, it pops up the message:
 `This update only applies to machines with the Windows Subsytem for Linux`. 
 
 There are three possible reason you see this message:
@@ -42,6 +42,8 @@ If Linux kernel is removed from Windows image, you will see this error message:
 
 ## Deliver Kernel by Microsoft Update
 ### Design of Kernel update
+**Note: this is not public API and implementation is subject to change**
+
 Kernel is delivered by Microsoft Update, and two version of kernels are kept in tools: `kernel` and `kernel.rollback`. You are able to rollback to previous version by `wsl --update --rollback`, but 
 wsl.exe doesn't provide public interface to revert the rollback. It's by design.
 
@@ -102,6 +104,8 @@ Please note that `--shutdown` stops both WSL 1 and WSL 2 instances.
 After `wsl --update --rollback`, the running instance doesn't pick up the kernel immediately, you have to save your work, then shutdown and restart the Linux.
 
 ### How to revert the kernel rollback
+**Note: this is not public API and implementation is subject to change**
+
 wsl doesn't provides public interface for you to revert the rollback, but you still be able to do it manually:
 
 ```
